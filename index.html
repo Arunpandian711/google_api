@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Soft Aesthetic Gallery</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f9c5d1, #9795f0);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    .frame {
+      width: 360px;
+      padding: 24px;
+      border-radius: 32px;
+      background: #fdfdff;
+      box-shadow:
+        0 0 50px rgba(255, 255, 255, 0.8),
+        0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 110px;
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card.tall {
+      grid-row: span 2;
+    }
+
+    .card.small {
+      grid-row: span 1;
+    }
+
+    .card::after {
+      /* soft gradient overlay for dreamy look */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.06),
+        rgba(0, 0, 0, 0.18)
+      );
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow:
+        0 16px 30px rgba(0, 0, 0, 0.25),
+        0 0 30px rgba(255, 255, 255, 0.7);
+    }
+
+    /* Example images – swap with your own */
+    .card-1 {
+      background-image: url("https://images.pexels.com/photos/1257860/pexels-photo-1257860.jpeg");
+    }
+
+    .card-2 {
+      background-image: url("https://images.pexels.com/photos/327509/pexels-photo-327509.jpeg");
+    }
+
+    .card-3 {
+      background-image: url("https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg");
+    }
+
+    .card-4 {
+      background-image: url("https://images.pexels.com/photos/210186/pexels-photo-210186.jpeg");
+    }
+
+    .card-5 {
+      background-image: url("https://images.pexels.com/photos/2531709/pexels-photo-2531709.jpeg");
+    }
+
+    .card-6 {
+      background-image: url("https://images.pexels.com/photos/1323550/pexels-photo-1323550.jpeg");
+    }
+
+    .card-7 {
+      background-image: url("https://images.pexels.com/photos/6985001/pexels-photo-6985001.jpeg");
+    }
+
+    .card-8 {
+      background-image: url("https://images.pexels.com/photos/1449457/pexels-photo-1449457.jpeg");
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="gallery">
+      <div class="card tall card-1"></div>
+      <div class="card small card-2"></div>
+      <div class="card tall card-3"></div>
+      <div class="card tall card-4"></div>
+      <div class="card tall card-5"></div>
+      <div class="card small card-6"></div>
+      <div class="card small card-7"></div>
+      <div class="card tall card-8"></div>
+    </div>
+  </div>
+</body>
+</html>
